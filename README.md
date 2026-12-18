@@ -11,6 +11,7 @@
 - **P3.express с MCP** (`p3express.avari.dev`) — минималистичное управление проектами по методологии P3.express с поддержкой Model Context Protocol.
 - **Jobs Tracker** (`jobs.avari.dev`) — трекер откликов на вакансии, аналитика воронки и Telegram-уведомления.
 - **МыслиВслуХ** (`quiz.ost.wang`) — интерактивный сервис облака слов и голосования в реальном времени.
+- **Diskravel** — кроссплатформенный анализатор диска на Rust / Tauri 2; GUI, TUI и CLI, [готовые сборки](https://github.com/OstKost/diskravel/releases/latest).
 - **Avari Domains** (`domains.avari.dev`) — управление доменами и DNS через API регистраторов.
 - **Avari Links** (`links.avari.dev`) — URL-шортенер и аналитика переходов.
 - **AI Assistant** — агентная система интеграции персональных воркфлоу.
