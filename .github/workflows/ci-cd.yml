@@ -73,10 +73,14 @@ jobs:
             "$DEPLOY_USER@$DEPLOY_HOST" "deploy $GITHUB_SHA"
 
       - name: Verify Live Production HTTPS
+        timeout-minutes: 2
         run: |
           echo "--> Verifying https://avari.dev HTTP response..."
           for i in {1..10}; do
-            STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://avari.dev/ || true)
+            STATUS=$(curl -sS -o /dev/null -w "%{http_code}" \
+              --connect-timeout 5 \
+              --max-time 12 \
+              "https://avari.dev/?verify=$GITHUB_SHA" || true)
             if [[ "$STATUS" == "200" ]]; then
               echo "✓ Production endpoint https://avari.dev returned HTTP 200 OK!"
               exit 0
